@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Àṣà Studio — Contemporary Nigerian Streetwear</title>
+<meta name="description" content="Àṣà Studio makes contemporary streetwear rooted in Nigerian pattern and language. Shop the new drop — nationwide delivery in 2–4 days.">
+<meta property="og:title" content="Àṣà Studio — Contemporary Nigerian Streetwear">
+<meta property="og:description" content="Shop the new drop. Nationwide delivery in 2–4 days.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cobalt:#1F3BB3;     /* dye-vat cobalt */
+    --cobalt-deep:#16297E;
+    --sand:#F3EDE2;       /* raw cotton */
+    --ink:#191919;
+    --clay:#D96C3D;       /* accent sparsely */
+    --line:#E2D9C8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Manrope',sans-serif;background:var(--sand);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:'Unbounded',sans-serif;line-height:1.05;letter-spacing:-.01em}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(243,237,226,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:'Unbounded';font-weight:900;font-size:1.2rem;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--cobalt)}
+  .cart-btn{position:relative;background:var(--ink);color:var(--sand);border:0;border-radius:999px;padding:.6rem 1.3rem;font:inherit;font-weight:700;cursor:pointer;transition:background .2s}
+  .cart-btn:hover{background:var(--cobalt)}
+  .cart-btn .count{background:var(--clay);color:#fff;border-radius:999px;font-size:.72rem;padding:.08rem .45rem;margin-left:.4rem}
+
+  /* Hero */
+  .hero{background:var(--cobalt);color:var(--sand);padding:88px 0;position:relative;overflow:hidden}
+  .hero::before{content:"ÀṢÀ";position:absolute;right:-2%;bottom:-22%;font-family:'Unbounded';font-weight:900;font-size:clamp(9rem,26vw,22rem);color:rgba(255,255,255,.06);line-height:1;pointer-events:none}
+  .hero .drop{font-size:.78rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#B8C4F5;display:block;margin-bottom:1rem}
+  .hero h1{font-size:clamp(2.2rem,5.6vw,4rem);font-weight:900;max-width:14ch}
+  .hero p{max-width:32rem;color:#C9D2F7;margin:1.2rem 0 2rem;font-size:1.08rem}
+  .btn{display:inline-block;background:var(--sand);color:var(--ink);font-weight:700;text-decoration:none;padding:.75rem 1.6rem;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:700;transition:background .2s,transform .15s}
+  .btn:hover{background:#fff}
+  .btn:active{transform:scale(.97)}
+
+  /* Shop grid */
+  section{padding:72px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2rem;gap:1rem;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:900}
+  .sec-head p{color:#6C6455;font-size:.9rem}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .product .swatch{aspect-ratio:4/4.6;position:relative}
+  .product .swatch .badge{position:absolute;top:.9rem;left:.9rem;background:var(--ink);color:var(--sand);font-size:.68rem;font-weight:700;letter-spacing:.08em;padding:.25rem .7rem;border-radius:999px}
+  .product .info{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+  .product h3{font-size:.95rem;font-weight:700}
+  .product .sub{font-size:.82rem;color:#6C6455}
+  .product .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.9rem}
+  .product .price{font-weight:800;font-size:1.05rem}
+  .add{background:var(--cobalt);color:#fff;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:.82rem;padding:.5rem 1.1rem;cursor:pointer;transition:background .2s,transform .15s}
+  .add:hover{background:var(--cobalt-deep)}
+  .add:active{transform:scale(.95)}
+  .add.added{background:var(--clay)}
+
+  /* pattern swatches (CSS-only product art) */
+  .sw-1{background:repeating-linear-gradient(45deg,var(--cobalt) 0 18px,#2E4CC9 18px 36px)}
+  .sw-2{background:radial-gradient(circle at 25% 30%,var(--clay) 0 10%,transparent 11%),radial-gradient(circle at 70% 65%,var(--cobalt) 0 14%,transparent 15%),radial-gradient(circle at 45% 80%,var(--ink) 0 7%,transparent 8%),#EAE0CE}
+  .sw-3{background:repeating-linear-gradient(90deg,var(--ink) 0 8px,#EAE0CE 8px 42px)}
+  .sw-4{background:conic-gradient(from 45deg at 50% 50%,var(--cobalt) 0 25%,#EAE0CE 0 50%,var(--cobalt) 0 75%,#EAE0CE 0)}
+  .sw-5{background:repeating-radial-gradient(circle at 50% 120%,var(--clay) 0 14px,#EAE0CE 14px 34px)}
+  .sw-6{background:linear-gradient(135deg,var(--ink) 0 50%,var(--cobalt) 50%)}
+
+  /* Promise strip */
+  .promise{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .promise div{border:1px solid var(--line);border-radius:14px;padding:1.4rem;background:#fff}
+  .promise h3{font-size:.9rem;margin-bottom:.35rem}
+  .promise p{font-size:.85rem;color:#6C6455}
+
+  /* Cart drawer */
+  .drawer{position:fixed;inset:0 0 0 auto;width:min(380px,92vw);background:#fff;box-shadow:-16px 0 48px rgba(25,25,25,.18);transform:translateX(105%);transition:transform .3s;z-index:80;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer header{position:static;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line);background:#fff}
+  .drawer h2{font-size:1rem}
+  .drawer .close{background:none;border:0;font-size:1.3rem;cursor:pointer;color:var(--ink)}
+  .drawer .items{flex:1;overflow:auto;padding:1rem 1.4rem}
+  .drawer .item{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+  .drawer .empty{color:#6C6455;font-size:.9rem;padding:2rem 0;text-align:center}
+  .drawer footer{padding:1.2rem 1.4rem;border-top:1px solid var(--line)}
+  .drawer .total{display:flex;justify-content:space-between;font-weight:800;margin-bottom:1rem}
+  .drawer .btn{width:100%;text-align:center;background:var(--cobalt);color:#fff}
+  .scrim{position:fixed;inset:0;background:rgba(25,25,25,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:70}
+  .scrim.show{opacity:1;pointer-events:auto}
+
+  footer.site{border-top:1px solid var(--line);padding:2.2rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.85rem;color:#6C6455}
+
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:620px){.grid,.promise{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){
+    .drawer,.scrim{transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Àṣà<span>Studio</span></a>
+    <button class="cart-btn" id="cartOpen" aria-haspopup="dialog" aria-controls="cartDrawer">
+      Cart<span class="count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="drop">Drop 04 — "First Language"</span>
+      <h1>Pattern is our first language.</h1>
+      <p>Contemporary streetwear cut in Lagos and Abuja, rooted in the patterns and proverbs we grew up around. Heavyweight cotton, honest stitching, nationwide delivery in 2–4 days.</p>
+      <a class="btn" href="#shop">Shop the drop</a>
+    </div>
+  </section>
+
+  <section class="wrap" id="shop">
+    <div class="sec-head">
+      <h2>The drop</h2>
+      <p>Six pieces. When they're gone, they're gone.</p>
+    </div>
+    <div class="grid" id="productGrid">
+      <article class="product">
+        <div class="swatch sw-1" role="img" aria-label="Cobalt diagonal stripe pattern"><span class="badge">New</span></div>
+        <div class="info">
+          <h3>Indigo Lines Tee</h3>
+          <p class="sub">Heavyweight cotton · unisex · S–XXL</p>
+          <div class="row"><span class="price">₦18,500</span><button class="add" data-name="Indigo Lines Tee" data-price="18500">Add to cart</button></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="swatch sw-2" role="img" aria-label="Clay and cobalt dot pattern on cotton"></div>
+        <div class="info">
+          <h3>Market Morning Shirt</h3>
+          <p class="sub">Relaxed camp collar · printed viscose</p>
+          <div class="row"><span class="price">₦32,000</span><button class="add" data-name="Market Morning Shirt" data-price="32000">Add to cart</button></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="swatch sw-3" role="img" aria-label="Ink pinstripe pattern"><span class="badge">Low stock</span></div>
+        <div class="info">
+          <h3>Ninth Mile Trousers</h3>
+          <p class="sub">Wide leg · drawstring · two pockets</p>
+          <div class="row"><span class="price">₦28,000</span><button class="add" data-name="Ninth Mile Trousers" data-price="28000">Add to cart</button></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="swatch sw-4" role="img" aria-label="Cobalt and sand geometric quadrant pattern"></div>
+        <div class="info">
+          <h3>Crossroads Bucket Hat</h3>
+          <p class="sub">One size · cotton twill</p>
+          <div class="row"><span class="price">₦12,000</span><button class="add" data-name="Crossroads Bucket Hat" data-price="12000">Add to cart</button></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="swatch sw-5" role="img" aria-label="Clay radial arc pattern"></div>
+        <div class="info">
+          <h3>Sunrise Arc Hoodie</h3>
+          <p class="sub">400gsm fleece · embroidered chest</p>
+          <div class="row"><span class="price">₦38,500</span><button class="add" data-name="Sunrise Arc Hoodie" data-price="38500">Add to cart</button></div>
+        </div>
+      </article>
+      <article class="product">
+        <div class="swatch sw-6" role="img" aria-label="Split ink and cobalt colour block"><span class="badge">New</span></div>
+        <div class="info">
+          <h3>Two Cities Tote</h3>
+          <p class="sub">Canvas · inner zip pocket</p>
+          <div class="row"><span class="price">₦9,500</span><button class="add" data-name="Two Cities Tote" data-price="9500">Add to cart</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="promise">
+      <div>
+        <h3>Nationwide delivery</h3>
+        <p>2–4 working days to every state. Free delivery on orders above ₦50,000.</p>
+      </div>
+      <div>
+        <h3>Pay how you like</h3>
+        <p>Card, transfer, or pay-on-delivery within Abuja and Lagos.</p>
+      </div>
+      <div>
+        <h3>Easy exchanges</h3>
+        <p>Wrong size? Swap it within 7 days — unworn, tags on.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart" aria-modal="true">
+  <header>
+    <h2>Your cart</h2>
+    <button class="close" id="cartClose" aria-label="Close cart">×</button>
+  </header>
+  <div class="items" id="cartItems"><p class="empty">Your cart is empty — the drop is waiting.</p></div>
+  <footer>
+    <div class="total"><span>Total</span><span id="cartTotal">₦0</span></div>
+    <button class="btn" id="checkout">Checkout</button>
+  </footer>
+</aside>
+
+<footer class="site wrap">
+  <span>© 2026 Àṣà Studio · Lagos & Abuja</span>
+  <span>hello@asastudio.ng · @asastudio</span>
+</footer>
+
+<script>
+  // Demo cart — swap checkout for Paystack/Flutterwave inline when live.
+  const cart = [];
+  const naira = n => '₦' + n.toLocaleString('en-NG');
+  const drawer = document.getElementById('cartDrawer'),
+        scrim  = document.getElementById('scrim'),
+        items  = document.getElementById('cartItems'),
+        count  = document.getElementById('cartCount'),
+        total  = document.getElementById('cartTotal');
+
+  function render() {
+    count.textContent = cart.length;
+    if (!cart.length) {
+      items.innerHTML = '<p class="empty">Your cart is empty — the drop is waiting.</p>';
+      total.textContent = naira(0);
+      return;
+    }
+    items.innerHTML = cart.map((it, i) =>
+      `<div class="item"><span>${it.name}</span><span>${naira(it.price)} <button aria-label="Remove ${it.name}" data-i="${i}" style="border:0;background:none;cursor:pointer;color:#D96C3D;font-weight:700">×</button></span></div>`
+    ).join('');
+    total.textContent = naira(cart.reduce((s, it) => s + it.price, 0));
+  }
+
+  document.querySelectorAll('.add').forEach(btn => {
+    btn.addEventListener('click', () => {
+      cart.push({ name: btn.dataset.name, price: +btn.dataset.price });
+      render();
+      btn.textContent = 'Added ✓';
+      btn.classList.add('added');
+      setTimeout(() => { btn.textContent = 'Add to cart'; btn.classList.remove('added'); }, 1200);
+    });
+  });
+
+  items.addEventListener('click', e => {
+    if (e.target.dataset.i !== undefined) { cart.splice(+e.target.dataset.i, 1); render(); }
+  });
+
+  const openCart  = () => { drawer.classList.add('open'); scrim.classList.add('show'); };
+  const closeCart = () => { drawer.classList.remove('open'); scrim.classList.remove('show'); };
+  document.getElementById('cartOpen').addEventListener('click', openCart);
+  document.getElementById('cartClose').addEventListener('click', closeCart);
+  scrim.addEventListener('click', closeCart);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+  document.getElementById('checkout').addEventListener('click', () => {
+    alert(cart.length ? 'Demo checkout — connect Paystack or Flutterwave here.' : 'Add something to the cart first.');
+  });
+</script>
+</body>
+</html>
